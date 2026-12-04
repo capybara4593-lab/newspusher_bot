@@ -9,7 +9,7 @@ BOT_TOKEN = os.getenv("TG_TOKEN", "")
 CHAT_ID = os.getenv("TG_CHAT_ID", "")
 
 TZ = timezone(timedelta(hours=5))          # GMT+5
-CURRENCIES = {"USD", "EUR", "GBP"}         # hammasi uchun: set()
+CURRENCIES = {"USD"}         # hammasi uchun: set()
 IMPACTS = {"High": "🔴", "Medium": "🟡"}
 WARN_BEFORE = [15, 5]                      # necha daqiqa oldin
 RESUME_AFTER = 15
