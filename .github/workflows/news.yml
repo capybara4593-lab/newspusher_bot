@@ -1,0 +1,24 @@
+name: News bot
+
+on:
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: "Necha soat ishlasin (max 5.5)"
+        default: "5"
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python news_bot.py
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          RUN_HOURS: ${{ inputs.hours }}
